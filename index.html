@@ -25,6 +25,7 @@ body.locked{overflow:hidden;height:100svh}
 section{position:relative;padding:64px max(28px,env(safe-area-inset-left,0px)) 64px max(28px,env(safe-area-inset-right,0px));text-align:center}
 .green{background:var(--deep);color:#f6f1e3}
 .green .soft{color:#d9dcc8}
+.green .paper .soft{color:var(--soft)}
 h2{font:400 clamp(44px,12vw,58px)/1.05 "Pinyon Script",cursive;margin:0 0 18px;color:inherit}
 .paper h2{color:var(--deep)}
 h3{font:400 30px/1.1 "Pinyon Script",cursive;margin:0;color:var(--deep)}
@@ -210,8 +211,8 @@ footer{background:var(--deeper);color:#d9dcc8;text-align:center;font-size:15px;p
   <section class="paper" id="ubicacion">
     <h2 class="rv">Ubicación</h2>
     <div class="places">
-      <div class="rv"><h3 style="color:var(--pu)">Ceremonia</h3><p class="hr">17:30 HS</p><p>Parroquia Nuestra Señora del Pilar<br><span class="soft">Junín 1904, Recoleta, CABA</span></p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Junin+1904+Recoleta+Buenos+Aires">Ver ubicación</a></div>
-      <div class="rv"><h3 style="color:var(--pu)">Fiesta</h3><p class="hr">19:00 HS</p><p>Estancia Los Lirios<br><span class="soft">Ruta 6 km 12, Cardales, Buenos Aires</span></p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Los+Cardales+Buenos+Aires">Ver ubicación</a></div>
+      <div class="rv"><h3 style="color:#7d45a3">Ceremonia</h3><p class="hr">17:30 HS</p><p>Parroquia Nuestra Señora del Pilar<br><span class="soft">Junín 1904, Recoleta, CABA</span></p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Junin+1904+Recoleta+Buenos+Aires">Ver ubicación</a></div>
+      <div class="rv"><h3 style="color:#7d45a3">Fiesta</h3><p class="hr">19:00 HS</p><p>Estancia Los Lirios<br><span class="soft">Ruta 6 km 12, Cardales, Buenos Aires</span></p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Los+Cardales+Buenos+Aires">Ver ubicación</a></div>
     </div>
   </section>
 
@@ -339,7 +340,7 @@ plate:'<circle cx="38" cy="34" r="17"/><circle cx="38" cy="34" r="11"/><path d="
 cake:'<rect x="18" y="38" width="40" height="16" rx="2"/><rect x="24" y="26" width="28" height="12" rx="2"/><rect x="30" y="16" width="16" height="10" rx="2"/><path d="M38 16v-6"/><path class="a" d="M38 6c-2 2-2 4 0 4s2-2 0-4z"/><path d="M18 46q5 4 10 0t10 0 10 0 10 0"/>',
 moon:'<path d="M46 12a22 22 0 100 44a18 18 0 010-44z"/><path class="a" d="M58 18l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5zM62 40l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>'};
 const it=[['rings','Ceremonia','17:30','Nos damos el sí, rodeados de ustedes'],['toast','Recepción','19:00','Brindis y bienvenida en la estancia'],['plate','Cena','21:00','A disfrutar de una rica comida juntos'],['cake','Torta','00:30','Un dulce para celebrar nuestro amor'],['moon','Fin de fiesta','04:00','Incluso lo más lindo tiene que terminar']];
-$('tl').innerHTML=it.map(([k,t,h,d])=>`<div class="it"><svg class="ic" viewBox="0 0 76 64" style="stroke:#f6f1e3">${ic[k]}</svg><span class="dot"></span><div class="tx"><h3 style="color:#CAADED">${t}</h3><p class="hr" style="color:#f6f1e3">${h}</p><p style="color:#d9dcc8">${d}</p></div></div>`).join('')}
+$('tl').innerHTML=it.map(([k,t,h,d])=>`<div class="it"><svg class="ic" viewBox="0 0 76 64" style="stroke:#f6f1e3">${ic[k]}</svg><span class="dot"></span><div class="tx"><h3 style="color:#e2d0f7">${t}</h3><p class="hr" style="color:#f6f1e3">${h}</p><p style="color:#d9dcc8">${d}</p></div></div>`).join('')}
 
 /* venue line drawing */
 {const P=[
