@@ -42,24 +42,27 @@ p{margin:0 0 14px}
 /* envelope intro */
 #intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 40%,#f6f1e3 0,#E3DBC3 70%,#cfc5a8 100%);transition:opacity 1s ease,visibility 1s}
 #intro.gone{opacity:0;visibility:hidden}
-.envwrap{display:grid;justify-items:center;gap:22px;margin-top:8vh}
-.env{position:relative;width:min(78vw,330px);aspect-ratio:330/440;perspective:1400px;cursor:pointer;border:0;padding:0;background:none;animation:float 4s ease-in-out infinite}
+.envwrap{display:grid;justify-items:center;gap:26px;margin-top:min(34vw,170px)}
+.env{position:relative;width:min(86vw,400px);aspect-ratio:720/511;cursor:pointer;border:0;padding:0;background:none;animation:float 4s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-6px)}}
-.env>*{position:absolute;inset:0}
-.e-back{background:#ece4cf;border-radius:6px;box-shadow:0 30px 50px -28px #3d5434}
-.letter{inset:6% 7% auto;height:84%;background:#fffdf6;border-radius:4px;box-shadow:0 2px 10px #0002;display:grid;align-content:start;padding-top:14%;text-align:center;z-index:2}
-.letter b{display:block;font:400 46px/1 "Pinyon Script",cursive;color:var(--deep)}
-.letter span{font:500 18px "Cormorant Garamond",serif;color:var(--soft);letter-spacing:.1em}
-.letter i{display:block;margin-top:22%;font:italic 400 19px/1.35 "Cormorant Garamond",serif;color:var(--soft)}
-.letter svg{width:120px;height:18px;margin:14px auto 0}
+.env>*{position:absolute;display:block}
+.e-open,.e-front{left:0;width:100%;top:-71%;height:171%;opacity:0;transition:opacity .25s .3s}
+.e-open{z-index:1;clip-path:inset(41.5% 0 0 0);filter:drop-shadow(0 18px 18px #3d543440);transition:opacity .25s .3s,clip-path 1s .4s cubic-bezier(.5,.1,.3,1)}
 .e-front{z-index:3}
-.flap{z-index:4;transform-origin:50% 0;transition:transform 1s .35s cubic-bezier(.5,.1,.3,1),z-index 0s .85s;transform-style:preserve-3d}
-.seal{z-index:5;inset:auto;left:50%;top:57%;width:100px;height:100px;margin:-50px 0 0 -50px;filter:drop-shadow(0 4px 5px #0004);transition:transform .45s,opacity .45s}
+.e-closed{inset:0;width:100%;height:100%;z-index:4;filter:drop-shadow(0 18px 18px #3d543440);transition:opacity .3s .35s}
+.letter{left:8%;right:8%;top:5%;height:90%;z-index:2;background:#fffdf6;border-radius:3px;box-shadow:0 2px 10px #0002;display:grid;align-content:center;justify-items:center;text-align:center;padding:4% 6%}
+.letter b{display:block;font:400 clamp(30px,8.5vw,42px)/1.05 "Pinyon Script",cursive;color:var(--deep)}
+.letter span{font:500 17px "Cormorant Garamond",serif;color:var(--soft);letter-spacing:.1em}
+.letter i{display:block;margin-top:10px;font:italic 400 clamp(14px,3.8vw,17px)/1.3 "Cormorant Garamond",serif;color:var(--soft)}
+.letter svg{width:110px;height:16px;margin:8px auto 0}
+.seal{z-index:5;left:50%;top:60%;width:24%;height:auto;aspect-ratio:1;margin:-12% 0 0 -12%;filter:drop-shadow(0 4px 5px #0004);transition:transform .45s,opacity .45s}
 .env:hover .seal{transform:scale(1.06)}
 .open .seal{transform:scale(1.25) rotate(-12deg);opacity:0}
-.open .flap{transform:rotateX(180deg);z-index:1}
-.open .letter{animation:pull 2.6s .9s cubic-bezier(.45,.05,.35,1) forwards}
-@keyframes pull{0%{transform:none;z-index:2}42%{transform:translateY(-62%);z-index:2}50%{transform:translateY(-62%) scale(1.02);z-index:6}100%{transform:translateY(6%) scale(1.06);z-index:6;box-shadow:0 26px 40px -18px #0006}}
+.open .e-closed{opacity:0}
+.open .e-open,.open .e-front{opacity:1}
+.open .e-open{clip-path:inset(0 0 0 0)}
+.open .letter{animation:pull 2.8s 1.3s cubic-bezier(.45,.05,.35,1) forwards}
+@keyframes pull{0%{transform:none;z-index:2}42%{transform:translateY(-92%);z-index:2}50%{transform:translateY(-92%) scale(1.03);z-index:6}100%{transform:translateY(-14%) scale(1.22);z-index:6;box-shadow:0 26px 40px -18px #0006}}
 .open{animation:none}
 .hint{font:400 30px/1.1 "Pinyon Script",cursive;color:var(--deep);text-align:center;transition:opacity .4s}
 .open+.hint{opacity:0}
@@ -165,10 +168,10 @@ footer{background:var(--deeper);color:#d9dcc8;text-align:center;font-size:15px;p
 <div id="intro">
   <div class="envwrap">
     <button class="env" id="env" type="button" aria-label="Abrir la invitación">
-      <div class="e-back"></div>
+      <img class="e-open" src="img/sobre-abierto.webp" alt="">
       <div class="letter"><b>Nadia &amp; Matías</b><span>17 · 04 · 2027</span><i>Tenemos el honor de invitarte<br>a celebrar nuestro casamiento</i><svg viewBox="0 0 150 22"><use href="#flour"/></svg></div>
-      <svg class="e-front" viewBox="0 0 330 440" preserveAspectRatio="none"><path d="M0 440V0L165 262L330 0V440Z" fill="#f2ead6"/><path d="M0 440L165 285L330 440" fill="none" stroke="#d6cbaa" stroke-width="1"/><path d="M0 0L165 262L330 0" fill="none" stroke="#d6cbaa"/></svg>
-      <div class="flap"><svg viewBox="0 0 330 440" preserveAspectRatio="none" width="100%" height="100%"><path d="M0 0H330L165 252Z" fill="#efe6cf" stroke="#d6cbaa"/><g id="flaplace"></g></svg></div>
+      <img class="e-front" src="img/sobre-frente.webp" alt="">
+      <img class="e-closed" src="img/sobre-cerrado.webp" alt="">
       <img class="seal" id="sealimg" alt="Sello N&amp;M" src="">
     </button>
     <p class="hint">Presioná el sobre para abrirlo</p>
@@ -298,17 +301,13 @@ document.querySelectorAll('#sealimg,.seal-src').forEach(i=>i.src=SEAL);
 o+='<path d="M20 12q-14 10-10 26q12-10 10-26M80 22q16 6 16 24q-14-6-16-24" fill="#8BB174"/>';
 document.getElementById('wisteria').insertAdjacentHTML('beforeend',o)}
 
-/* lace on the flap edge */
-{let o='';const n=14;for(let i=0;i<=n;i++){const t=i/n;[[t*165,t*252],[330-t*165,t*252]].forEach(([x,y])=>{o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="#fbf7ec" stroke="#d6cbaa" stroke-width=".8"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2" fill="#d6cbaa"/>`})}
-$('flaplace').innerHTML=o}
-
 /* envelope */
 const intro=$('intro'),env=$('env');
 document.body.classList.add('locked');
 const openEnv=()=>{if(env.classList.contains('open'))return;env.classList.add('open');
   const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setTimeout(()=>{intro.classList.add('gone');document.body.classList.remove('locked');document.body.classList.add('go');scrollTo(0,0)},fast?50:4100);
-  setTimeout(()=>intro.remove(),fast?400:5200)};
+  setTimeout(()=>{intro.classList.add('gone');document.body.classList.remove('locked');document.body.classList.add('go');scrollTo(0,0)},fast?50:4900);
+  setTimeout(()=>intro.remove(),fast?400:6000)};
 env.addEventListener('click',openEnv);
 
 /* lace oval portrait */
