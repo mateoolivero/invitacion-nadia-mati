@@ -77,6 +77,13 @@ p{margin:0 0 14px}
 .hero h1 i{display:block;font-style:normal;font-size:.8em;line-height:.9;color:var(--li)}
 .oval{width:min(78vw,320px);aspect-ratio:320/400;margin:0 auto;display:block}
 .cap{font-size:14px;opacity:.7;margin-top:10px}
+.pics{display:flex;justify-content:center;gap:0;margin:8px auto 0;max-width:420px}
+.pol{background:#fff;padding:10px 10px 34px;box-shadow:0 18px 30px -18px #0007;width:52%;flex:none}
+.pol img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.pol:first-child{transform:rotate(-5deg);margin-right:-4%;z-index:1}
+.pol:last-child{transform:rotate(4deg);margin-top:34px}
+.pol figcaption{font:400 22px/1 "Pinyon Script",cursive;color:var(--deep);margin-top:10px}
+figure{margin:0}
 .go .hero>*{animation:up 1.2s both}
 .go .hero .pre{animation-delay:.2s}.go .hero .dt{animation-delay:.4s}.go .hero h1{animation-delay:.6s}.go .hero .oval{animation:ovalIn 1.6s .8s both}.go .hero .cap{animation-delay:1.4s}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
@@ -190,7 +197,6 @@ footer{background:var(--deeper);color:#E4DEFC;text-align:center;font-size:15px;p
     <p class="dt">05 | 06 | 2027</p>
     <h1>Nadia<i>&amp;</i>Matías</h1>
     <svg class="oval" id="oval" viewBox="0 0 320 400" aria-label="Foto de Nadia y Matías"></svg>
-    <p class="cap">Foto de ejemplo</p>
     <div class="lace-b"></div>
   </section>
 
@@ -205,6 +211,13 @@ footer{background:var(--deeper);color:#E4DEFC;text-align:center;font-size:15px;p
       <img class="waxs seal-src" alt="" src="">
     </div>
     <p class="rv" style="margin-top:34px"><a class="btn" id="cal" href="#">Agendar en mi calendario</a></p>
+  </section>
+
+  <section class="paper" style="padding-top:20px">
+    <div class="pics rv">
+      <figure class="pol"><img src="img/foto-nosotros.webp" alt="Nadia y Matías frente a frente" loading="lazy"><figcaption>Nosotros</figcaption></figure>
+      <figure class="pol"><img src="img/foto-bosque.webp" alt="Nadia y Matías abrazados en el bosque" loading="lazy"><figcaption>para siempre</figcaption></figure>
+    </div>
   </section>
 
   <section class="green">
@@ -278,7 +291,7 @@ footer{background:var(--deeper);color:#E4DEFC;text-align:center;font-size:15px;p
     </div>
     <div class="heart rv"><svg id="heart" viewBox="-200 -190 400 380" aria-hidden="true"></svg><div class="msg">Con amor,<br>Nadia y Mati</div></div>
   </section>
-  <footer>Foto de ejemplo · #NadiaYMati</footer>
+  <footer>#NadiaYMati</footer>
 </main>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -318,11 +331,7 @@ for(let i=0;i<N;i++){const a=i/N*Math.PI*2;o+=`<circle cx="${(cx+Math.cos(a)*(rx
   const b=(i+.5)/N*Math.PI*2;o+=`<path d="M${(cx+Math.cos(b)*(rx-4)).toFixed(1)} ${(cy+Math.sin(b)*(ry-4)).toFixed(1)}l0 0" stroke="#BC87F5" stroke-width="5" stroke-linecap="round"/>`}
 o+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx-14}" ry="${ry-14}" fill="none" stroke="#5b3f8c" stroke-width="1.2" stroke-dasharray="2 5" stroke-linecap="round"/>`;
 o+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx-24}" ry="${ry-24}" fill="none" stroke="#D0B3F9" stroke-width="2"/>`;
-o+=`<g clip-path="url(#oc)"><rect width="320" height="400" fill="url(#sky)"/><circle cx="210" cy="140" r="26" fill="#ffffff" opacity=".8"/>
-<path d="M0 250Q80 200 160 240T320 220V400H0z" fill="#C2E4D9"/><path d="M0 290Q100 250 200 285T320 270V400H0z" fill="#8fc9b6"/>
-<path d="M60 260q0-50 8-80q8 30 8 80z" fill="#6aa894"/><path d="M250 255q0-40 7-64q7 24 7 64z" fill="#6aa894"/>
-<g fill="#46306e"><circle cx="146" cy="196" r="13"/><path d="M128 215q18-12 36 0l6 120h-48z"/><circle cx="178" cy="200" r="12" fill="#5a3f6e"/><path d="M164 218q14-10 28 0l22 117h-72z" fill="#FAFAFA"/><path d="M164 218q14-10 28 0l4 30h-36z" fill="#D0B3F9"/></g>
-<g fill="#D0B3F9">${Array.from({length:30},()=>`<circle cx="${(rnd()*320).toFixed(0)}" cy="${(320+rnd()*80).toFixed(0)}" r="${(2+rnd()*3).toFixed(1)}"/>`).join('')}</g></g>`;
+o+=`<image href="img/foto-portada.webp" x="68" y="68" width="184" height="264" preserveAspectRatio="xMidYMid slice" clip-path="url(#oc)"/>`;
 $('oval').innerHTML=o}
 
 /* calendar June 2027 (1 = Tuesday) */
